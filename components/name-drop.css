@@ -1,0 +1,172 @@
+/* Name drop + lever. Lives in its own file so globals.css does not need to change. */
+
+.hero-title .line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-title .slot,
+.hero-title .glyph {
+  display: inline-block;
+}
+
+/* letters wait invisibly until the intro starts */
+.hero-title[data-ready="0"] .glyph {
+  opacity: 0;
+}
+
+.hero-title .glyph {
+  will-change: transform;
+}
+
+/* loose first letter: sits above the designer cut-out */
+.hero-title-front {
+  z-index: 5;
+}
+
+/* the first letter's home in the back layer: outline ghost -> solid when placed */
+.hero-title .ghost {
+  visibility: hidden;
+}
+
+.hero-title .ghost[data-s="ghost"],
+.hero-title .ghost[data-s="near"] {
+  visibility: visible;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(242, 236, 224, 0.5);
+}
+
+.hero-title .ghost[data-s="near"] {
+  color: rgba(255, 93, 59, 0.3);
+  -webkit-text-stroke-color: var(--accent);
+}
+
+.hero-title .ghost[data-s="placed"] {
+  visibility: visible;
+}
+
+.hero-title .ghost.pop {
+  animation: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ───────── lever ───────── */
+
+.lever-wrap {
+  position: absolute;
+  z-index: 6;
+  left: clamp(18px, 4vw, 56px);
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.lever {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.lever[data-state="ready"],
+.lever[data-state="pulling"] {
+  opacity: 1;
+}
+
+.lever-track {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 176px; /* 46 knob + 130 travel */
+}
+
+.lever-slot {
+  position: absolute;
+  left: 50%;
+  top: 23px;
+  bottom: 23px;
+  width: 12px;
+  margin-left: -6px;
+  border-radius: 999px;
+  background: rgba(16, 15, 14, 0.6);
+  border: 1px solid rgba(242, 236, 224, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lever-rod {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 23px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: var(--cream);
+}
+
+.lever-knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  touch-action: none;
+  pointer-events: none;
+}
+
+.lever[data-state="ready"] .lever-knob,
+.lever[data-state="pulling"] .lever-knob {
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.lever[data-state="pulling"] .lever-knob {
+  cursor: grabbing;
+}
+
+.knob-ball {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: #2a0d05;
+  background: radial-gradient(circle at 35% 30%, #ff9a80, var(--accent) 55%, #b53a1f);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.45),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.lever[data-state="ready"] .knob-ball {
+  animation: tug 1.4s ease-in-out infinite;
+}
+
+@keyframes tug {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.lever-label {
+  padding-top: 14px;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
